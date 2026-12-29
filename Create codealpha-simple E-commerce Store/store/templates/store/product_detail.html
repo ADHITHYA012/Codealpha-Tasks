@@ -1,0 +1,5 @@
+{% load static %}<!DOCTYPE html><html><head><title>{{ product.name }}</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body>
+<nav><a href="/shop/">Shop</a><a href="/shop/cart/">Cart</a></nav><main class="panel">
+<h1>{{ product.name }}</h1>{% if product.image_url %}<img style="max-width:360px" src="{{ product.image_url }}" alt="{{ product.name }}">{% endif %}
+<p>{{ product.description }}</p><h2 class="price">₹{{ product.price }}</h2><p>Available stock: {{ product.stock }}</p>
+<a class="button" href="{% url 'add_to_cart' product.pk %}">Add to cart</a></main></body></html>

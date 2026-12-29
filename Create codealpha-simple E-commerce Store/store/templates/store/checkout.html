@@ -1,0 +1,2 @@
+{% load static %}<!DOCTYPE html><html><head><title>Checkout</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body>
+<main class="narrow"><h1>Checkout</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Place order</button></form></main></body></html>

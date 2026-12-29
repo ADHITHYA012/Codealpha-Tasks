@@ -1,0 +1,7 @@
+{% load static %}<!DOCTYPE html><html><head><title>Shop</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body>
+<nav><a href="/">Mini Projects</a><span><a href="/shop/cart/">Cart</a><a href="/social/">Social App</a></span></nav><main><h1>Products</h1>
+{% for message in messages %}<p>{{ message }}</p>{% endfor %}
+<div class="products">{% for p in products %}<div class="product">
+{% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}">{% endif %}<h2>{{ p.name }}</h2><p>{{ p.description|truncatewords:18 }}</p>
+<p class="price">₹{{ p.price }}</p><p class="muted">Stock: {{ p.stock }}</p><a class="button" href="{% url 'product_detail' p.pk %}">View details</a></div>
+{% empty %}<p>No products yet. Add products in Django admin.</p>{% endfor %}</div></main></body></html>
